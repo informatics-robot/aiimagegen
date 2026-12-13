@@ -62,7 +62,7 @@ def improve_prompt(groq_api_key: str, user_description: str, style: str) -> str:
     """
     client = Groq(api_key=groq_api_key)
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {
                 "role": "system",
