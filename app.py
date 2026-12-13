@@ -55,42 +55,42 @@ def read_secret(key_name: str) -> str:
     return str(value or os.getenv(key_name, "")).strip()
 
 
-def improve_prompt(groq_api_key: str, user_description: str, style: str) -> str:
-    """
-    Groq does not generate images. It converts the user's sentence into
-    a detailed prompt that is sent to the image-generation service.
-    """
+
+def improve_prompt(groq_api_key, user_description, style):
     client = Groq(api_key=groq_api_key)
+
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
         messages=[
             {
                 "role": "system",
                 "content": (
-                    "You are an expert text-to-image prompt writer. Expand the user's "
-                    "short description into one clear, visually rich prompt. Preserve "
-                    "the original subject and action. Add suitable setting, composition, "
-                    "lighting, colors, atmosphere and details. Apply the requested style. "
-                    "Do not add unrelated objects or change the meaning. Return only the "
-                    "final image prompt, with no explanation. Keep it under 120 words."
-                ),
+                    "You are an image prompt expert. "
+                    "Convert the user's sentence into a detailed "
+                    "image generation prompt. Preserve the original "
+                    "meaning. Return only the prompt."
+                )
             },
             {
                 "role": "user",
                 "content": (
-                    f"Image description: {user_description}\n"
-                    f"Visual style: {style}\n"
-                    "Write the image-generation prompt."
-                ),
-            },
+                    f"{user_description}. "
+                    f"Visual style: {style}"
+                )
+            }
         ],
         temperature=0.7,
-        max_tokens=220,
+        max_tokens=250
     )
+
     result = response.choices[0].message.content
-    if not result:
-        raise RuntimeError("Groq did not return an enhanced prompt.")
-    return result.strip()
+
+    if result and result.strip():
+        return result.strip()
+
+    # Fallback if Groq returns an empty response
+    return f"{user_description}, {style} style, high quality, detailed image"
+
 
 
 def create_image(
