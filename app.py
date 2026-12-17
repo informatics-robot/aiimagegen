@@ -17,19 +17,88 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;600&display=swap');
+
     .stApp {
-        background: linear-gradient(135deg, #101827 0%, #17243a 55%, #111827 100%);
+        background:
+            radial-gradient(circle at 10% 8%, rgba(236,72,153,.35), transparent 40%),
+            radial-gradient(circle at 92% 18%, rgba(34,211,238,.28), transparent 40%),
+            radial-gradient(circle at 60% 95%, rgba(251,191,36,.18), transparent 45%),
+            linear-gradient(145deg, #1e1147 0%, #2a1458 50%, #0f1f4b 100%);
+        background-attachment: fixed;
     }
+    .stApp, .stApp p, .stApp label, .stApp li, .stApp h2, .stApp h3 {
+        color: #f5f3ff;
+        font-family: 'Poppins', sans-serif;
+    }
+    .stApp h2, .stApp h3 { font-family: 'Playfair Display', serif; }
     [data-testid="stHeader"] { background: transparent; }
-    .hero {
-        padding: 1.6rem 1.8rem;
-        border: 1px solid rgba(255,255,255,.13);
-        border-radius: 20px;
-        background: rgba(255,255,255,.06);
-        margin-bottom: 1.2rem;
+
+    .developer {
+        text-align: center;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.4rem, 3vw, 2.1rem);
+        font-weight: 800;
+        background: linear-gradient(90deg, #fde68a, #f9a8d4, #67e8f9);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 0 0 1.1rem 0;
     }
-    .hero h1 { margin: 0; font-size: 2.35rem; }
-    .hero p { color: #cbd5e1; margin: .45rem 0 0 0; }
+    .hero {
+        text-align: center;
+        padding: 2rem 1.8rem;
+        border-radius: 24px;
+        background: linear-gradient(120deg, #be185d, #7c3aed 50%, #0e7490);
+        border: 1px solid rgba(253,230,138,.55);
+        box-shadow: 0 18px 45px rgba(124,58,237,.35);
+        margin-bottom: 1.6rem;
+    }
+    .hero h1 {
+        margin: 0;
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(1.8rem, 4vw, 2.8rem);
+        color: #ffffff;
+    }
+    .stApp .hero p { color: #fef3c7; margin: .5rem 0 0 0; }
+
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #3b1466 0%, #172554 100%);
+        border-right: 1px solid rgba(253,230,138,.3);
+    }
+
+    .stTextArea textarea,
+    [data-baseweb="select"] > div {
+        background: #ffffff !important;
+        color: #1e1147 !important;
+        border-radius: 12px !important;
+    }
+    [data-baseweb="select"] * { color: #1e1147 !important; }
+    [data-baseweb="popover"] ul { background: #ffffff; }
+    [data-baseweb="popover"] li, [data-baseweb="popover"] li * { color: #1e1147 !important; }
+
+    .stButton button, .stDownloadButton button {
+        background: linear-gradient(90deg, #db2777, #7c3aed, #0891b2);
+        border: none;
+        border-radius: 999px;
+        padding: .7rem 1.4rem;
+        box-shadow: 0 8px 22px rgba(219,39,119,.35);
+    }
+    .stButton button p, .stDownloadButton button p { color: #ffffff; font-weight: 600; }
+    .stButton button:hover, .stDownloadButton button:hover { filter: brightness(1.12); }
+    .stButton button:focus-visible, .stDownloadButton button:focus-visible {
+        outline: 3px solid #fde68a;
+    }
+
+    [data-testid="stImage"] img {
+        border-radius: 18px;
+        border: 3px solid #fde68a;
+        box-shadow: 0 14px 40px rgba(0,0,0,.4);
+    }
+    [data-testid="stAlert"], [data-testid="stExpander"] {
+        background: rgba(255,255,255,.09);
+        border-radius: 14px;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -37,6 +106,7 @@ st.markdown(
 
 st.markdown(
     """
+    <div class="developer">Developed by Safdar Zaman</div>
     <div class="hero">
       <h1>🎨 AI Image Generator</h1>
       <p>Describe the scene in a sentence and turn your idea into an image.</p>
